@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Linkerberg Sol | Hygiene Essentials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- CART OVERLAY + DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>🛒 Your Cart</h2>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your cart is empty.<br>Add some products!</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">R0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14" stroke="#90CAF9" stroke-width="2"/>
+        <circle cx="16" cy="16" r="8" stroke="#FFC107" stroke-width="2"/>
+        <circle cx="16" cy="16" r="3" fill="#FFC107"/>
+        <line x1="16" y1="2" x2="16" y2="8" stroke="#90CAF9" stroke-width="1.5"/>
+        <line x1="16" y1="24" x2="16" y2="30" stroke="#90CAF9" stroke-width="1.5"/>
+        <line x1="2" y1="16" x2="8" y2="16" stroke="#90CAF9" stroke-width="1.5"/>
+        <line x1="24" y1="16" x2="30" y2="16" stroke="#90CAF9" stroke-width="1.5"/>
+      </svg>
+      Linkerberg Sol
+    </a>
+    <ul class="nav-links">
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span id="cart-count">0</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="floating-rolls" id="floatingRolls"></div>
+    <p class="hero-eyebrow">South Africa's Trusted Hygiene Brand · Randburg</p>
+    <h1>Welcome to <span>Linkerberg Sol!</span><br>Comfort &amp; Cleanliness,<br>Every Roll.</h1>
+    <p>At Linkerberg Solutions, we specialise in high-quality toilet tissue products — 1-ply, 2-ply, and recycled options — along with a full range of home hygiene and cleaning essentials.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#testimonials" class="btn-outline">Read Reviews</a>
+    </div>
+    <div class="hero-scroll">↓</div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <div class="features">
+    <div class="feature-item">
+      <div class="feature-icon">🚚</div>
+      <h3>Fast Delivery</h3>
+      <p>Nationwide delivery across South Africa</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">♻️</div>
+      <h3>Eco Options</h3>
+      <p>Recycled &amp; sustainable product lines</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💯</div>
+      <h3>Quality Guarantee</h3>
+      <p>100% satisfaction or your money back</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🏷️</div>
+      <h3>Bulk Savings</h3>
+      <p>The more you buy, the more you save</p>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="section-inner">
+      <p class="section-label">Our Range</p>
+      <h2 class="section-title">Our Products</h2>
+      <p class="section-sub">From everyday essentials to eco-friendly options — we've got your home covered. Experience comfort and cleanliness with every roll!</p>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <p class="section-label centered">What People Say</p>
+      <h2 class="section-title centered">Customer Reviews</h2>
+      <p class="section-sub centered">Real feedback from real South African households.</p>
+      <div class="testimonial-grid" id="testimonialGrid"></div>
+    </div>
+  </section>
+
+  <!-- WRITE A REVIEW -->
+  <section id="write-review">
+    <div class="section-inner">
+      <p class="section-label centered">Share Your Experience</p>
+      <h2 class="section-title centered">Leave a Review</h2>
+      <div class="review-form">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="rName" placeholder="e.g. Thandi M." />
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="rLoc" placeholder="e.g. Johannesburg" />
+        </div>
+        <div class="form-group">
+          <label>Product</label>
+          <select id="rProduct">
+            <option value="">Select a product...</option>
+            <option>1-Ply Toilet Paper</option>
+            <option>2-Ply Toilet Paper</option>
+            <option>Recycled Toilet Paper</option>
+            <option>All-Purpose Cleaner</option>
+            <option>Disinfectant Wipes</option>
+            <option>Paper Towels</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="star-picker" id="starPicker">
+            <span class="star-pick" data-val="1">★</span>
+            <span class="star-pick" data-val="2">★</span>
+            <span class="star-pick" data-val="3">★</span>
+            <span class="star-pick" data-val="4">★</span>
+            <span class="star-pick" data-val="5">★</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Review</label>
+          <textarea id="rText" placeholder="Tell us what you loved..."></textarea>
+        </div>
+        <button class="btn-primary btn-full" onclick="submitReview()">Submit Review</button>
+        <div class="form-success" id="formSuccess">✅ Thank you! Your review has been added.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-visual">🧻</div>
+      <div class="about-content">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">About Linkerberg</h2>
+        <p class="section-sub">
+          At Linkerberg, we provide high-quality toilet tissue products including 1-ply, 2-ply, and recycled options, alongside a range of essential hygiene and cleaning products for your home. Our commitment to quality and customer satisfaction makes us the go-to choice for all your household needs.
+          <br/><br/>
+          At Linkerberg Solutions, we specialise in providing high-quality toilet tissue products and a variety of home hygiene and cleaning products. <strong>Experience comfort and cleanliness with every roll!</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title contact-title">Contact Us</h2>
+      <div class="contact-grid">
+        <div class="contact-block">
+          <h3>📍 Visit / Write to Us</h3>
+          <div class="contact-row">
+            <span class="contact-icon">🏢</span>
+            <span>292 Surrey Ave,<br>Randburg, 2155<br>South Africa</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">📞</span>
+            <span>+27 10 825 0394</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">📧</span>
+            <a href="mailto:info@linkerbergsol.co.za">info@linkerbergsol.co.za</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">🌐</span>
+            <a href="https://linkerbergsol.co.za" target="_blank">linkerbergsol.co.za</a>
+          </div>
+        </div>
+        <div class="contact-block">
+          <h3>📲 Follow Us</h3>
+          <p class="social-intro">Stay updated with our latest products, offers, and hygiene tips across our social channels.</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              Facebook
+            </a>
+            <a href="https://x.com/" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              X (Twitter)
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2025 <strong>Linkerberg Sol</strong> · 292 Surrey Ave, Randburg 2155 · <a href="mailto:info@linkerbergsol.co.za">info@linkerbergsol.co.za</a></p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        <a href="https://x.com/" target="_blank">X</a>
+        <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
